@@ -42,8 +42,12 @@ jobs:
               check=True
           )
 
+          print("========== APPLICATION OUTPUT ==========")
+          print(result.stdout)
+          print("=========================================")
+
           assert "Generated Password:" in result.stdout
 
-          print("Password Generator executed successfully!")
-          print("Application smoke test passed.")
+          print("Application executed successfully!")
           PY
+
