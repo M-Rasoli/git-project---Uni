@@ -1,7 +1,11 @@
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import pytest
 from main import generate_password
-
 
 def test_password_length():
     password = generate_password(length=16)

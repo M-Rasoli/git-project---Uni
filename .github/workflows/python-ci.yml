@@ -24,4 +24,5 @@ jobs:
           pip install pytest
 
       - name: Run Tests
-        run: pytest -v
+        working-directory: ./password-generator
+        run: python -m pytest -v
