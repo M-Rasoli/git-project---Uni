@@ -26,3 +26,24 @@ jobs:
       - name: Run Tests
         working-directory: ./password-generator
         run: python -m pytest -v
+
+      - name: Run Password Generator
+        working-directory: ./password-generator
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              [sys.executable, "main.py"],
+              input="16\ny\ny\ny\ny\n",
+              text=True,
+              capture_output=True,
+              check=True
+          )
+
+          assert "Generated Password:" in result.stdout
+
+          print("Password Generator executed successfully!")
+          print("Application smoke test passed.")
+          PY
